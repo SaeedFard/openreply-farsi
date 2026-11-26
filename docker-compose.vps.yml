@@ -1,0 +1,52 @@
+# OpenReply — production overrides for a single VPS (Caddy + HTTPS).
+#
+# Layered on top of docker-compose.yml and docker-compose.app.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.app.yml \
+#     -f docker-compose.vps.yml up -d --build
+#
+# Or put this line in .env once and run plain `docker compose up -d --build`:
+#
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.app.yml:docker-compose.vps.yml
+#
+# What it changes:
+#   - Postgres, Redis and the web app are no longer published on the host.
+#     Docker bypasses ufw for published ports, so without this the database
+#     and Redis (default passwords) would be reachable from the internet.
+#   - Caddy listens on 80/443, gets and renews a Let's Encrypt certificate for
+#     DOMAIN automatically, and proxies to the web container.
+#
+# Needs Docker Compose v2.24+ (for `!reset`) and DOMAIN in .env, e.g.
+#   DOMAIN=reply.example.com
+# The domain's A record must point at this server before the first start.
+
+services:
+  postgres:
+    ports: !reset []
+
+  redis:
+    ports: !reset []
+
+  web:
+    ports: !reset []
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env, e.g. DOMAIN=reply.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,10 +1,11 @@
 import esCatalog from "./es.json";
+import faCatalog from "./fa.json";
 import ptBRCatalog from "./pt-BR.json";
 import ruCatalog from "./ru.json";
 import zhTW from "./zh-TW.json";
 
 export const LOCALE_COOKIE = "openreply-locale";
-export type Locale = "en" | "zh-TW" | "pt-BR" | "ru" | "es";
+export type Locale = "en" | "zh-TW" | "pt-BR" | "ru" | "es" | "fa";
 export type MessageKey = keyof typeof zhTW;
 
 // Every catalog must translate exactly the same English keys. `satisfies` makes
@@ -12,15 +13,24 @@ export type MessageKey = keyof typeof zhTW;
 const ptBR = ptBRCatalog satisfies Record<MessageKey, string>;
 const ru = ruCatalog satisfies Record<MessageKey, string>;
 const es = esCatalog satisfies Record<MessageKey, string>;
+const fa = faCatalog satisfies Record<MessageKey, string>;
 const catalogs: Record<Exclude<Locale, "en">, Record<MessageKey, string>> = {
   "zh-TW": zhTW,
   "pt-BR": ptBR,
   ru,
   es,
+  fa,
 };
 
 export function isLocale(value: unknown): value is Locale {
-  return value === "en" || value === "zh-TW" || value === "pt-BR" || value === "ru" || value === "es";
+  return value === "en" || value === "zh-TW" || value === "pt-BR" || value === "ru" || value === "es" || value === "fa";
+}
+
+// Languages written right to left. Everything else renders left to right.
+const RTL_LOCALES: ReadonlySet<Locale> = new Set<Locale>(["fa"]);
+
+export function localeDirection(locale: Locale): "ltr" | "rtl" {
+  return RTL_LOCALES.has(locale) ? "rtl" : "ltr";
 }
 
 export function resolveLocale(value: unknown): Locale {

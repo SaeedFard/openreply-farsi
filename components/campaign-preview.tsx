@@ -207,7 +207,7 @@ function PostScreen({
       <div className="flex items-center gap-2 px-3 py-1.5">
         <Avatar url={avatarUrl} size={30} />
         <span className="text-sm font-semibold">{username}</span>
-        <span className="ml-auto tracking-widest">···</span>
+        <span className="ms-auto tracking-widest">···</span>
       </div>
       <div className="min-h-0 flex-1 bg-zinc-800">
         {postThumb && (
@@ -218,7 +218,7 @@ function PostScreen({
         <span className="flex items-center gap-1">{Ico.heart("h-6 w-6")}<span className="text-sm">59</span></span>
         <span className="flex items-center gap-1">{Ico.comment("h-6 w-6")}<span className="text-sm">1</span></span>
         {Ico.share("h-6 w-6")}
-        <span className="ml-auto">{Ico.bookmark("h-6 w-6")}</span>
+        <span className="ms-auto">{Ico.bookmark("h-6 w-6")}</span>
       </div>
       <div className="shrink-0 px-3 text-xs leading-relaxed">
         <p className="line-clamp-2">
@@ -277,7 +277,7 @@ function CommentsScreen({
         </div>
 
         {publicReplyEnabled && (
-          <div className="mt-4 flex gap-3 pl-10">
+          <div className="mt-4 flex gap-3 ps-10">
             <Avatar url={avatarUrl} size={28} />
             <div className="flex-1">
               <p className="text-xs">
@@ -357,7 +357,7 @@ function DmScreen({
         <span className="w-4">{Ico.back("h-5 w-5")}</span>
         <Avatar url={avatarUrl} size={30} />
         <span className="text-sm font-semibold">{username}</span>
-        <span className="ml-auto flex items-center gap-3">
+        <span className="ms-auto flex items-center gap-3">
           {Ico.phone("h-5 w-5")}
           {Ico.video("h-5 w-5")}
         </span>

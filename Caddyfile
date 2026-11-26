@@ -1,0 +1,6 @@
+# Used by docker-compose.vps.yml. DOMAIN comes from .env.
+# Caddy obtains and renews the HTTPS certificate on its own.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}

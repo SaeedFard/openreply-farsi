@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { createI18n, resolveLocale } from "../lib/i18n";
+import { createI18n, localeDirection, resolveLocale } from "../lib/i18n";
 import es from "../lib/i18n/es.json";
+import fa from "../lib/i18n/fa.json";
 import ptBR from "../lib/i18n/pt-BR.json";
 import ru from "../lib/i18n/ru.json";
 import zhTW from "../lib/i18n/zh-TW.json";
 
 describe("interface translations", () => {
   it("keeps English as the default for absent or unsupported preferences", () => {
-    for (const value of [undefined, null, "", "fr", "zh-CN", "../zh-TW", "pt", "pt-PT", "ru-RU", "es-ES", "es-MX"]) {
+    for (const value of [undefined, null, "", "fr", "zh-CN", "../zh-TW", "pt", "pt-PT", "ru-RU", "es-ES", "es-MX", "fa-IR", "FA"]) {
       expect(resolveLocale(value)).toBe("en");
     }
     expect(resolveLocale("zh-TW")).toBe("zh-TW");
@@ -55,7 +56,7 @@ describe("interface translations", () => {
   it("has complete, plain-text translations with matching interpolation fields", () => {
     const placeholders = (text: string) =>
       [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
-    for (const catalog of [zhTW, ptBR, ru, es]) {
+    for (const catalog of [zhTW, ptBR, ru, es, fa]) {
       for (const [source, translation] of Object.entries(catalog)) {
         expect(translation.trim(), source).not.toBe("");
         expect(placeholders(translation), source).toEqual(placeholders(source));
@@ -116,6 +117,26 @@ describe("interface translations", () => {
       es["Sent"],
       es["Owner"],
       es["Active"],
+      "CUSTOM_STATUS",
+    ]);
+  });
+
+  it("keeps the Persian catalog on exactly the same keys", () => {
+    expect(Object.keys(fa).sort()).toEqual(Object.keys(zhTW).sort());
+  });
+
+  it("renders Persian right to left with interpolation and display labels", () => {
+    const { t, label } = createI18n("fa");
+    expect(resolveLocale("fa")).toBe("fa");
+    expect(localeDirection("fa")).toBe("rtl");
+    expect(localeDirection("en")).toBe("ltr");
+    expect(t("Campaigns")).toBe("کمپین‌ها");
+    expect(t("Settings")).toBe("تنظیمات");
+    expect(t("{count} campaigns", { count: 3 })).toBe("3 کمپین");
+    expect(["SENT", "OWNER", "active", "CUSTOM_STATUS"].map(label)).toEqual([
+      fa["Sent"],
+      fa["Owner"],
+      fa["Active"],
       "CUSTOM_STATUS",
     ]);
   });

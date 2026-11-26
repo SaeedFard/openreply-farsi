@@ -22,6 +22,9 @@ function LanguageOptions() {
       <option value="es" lang="es">
         Español
       </option>
+      <option value="fa" lang="fa" dir="rtl">
+        فارسی
+      </option>
     </>
   );
 }

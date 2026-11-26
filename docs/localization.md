@@ -1,6 +1,6 @@
 # Interface languages
 
-OpenReply defaults to English. Choose **English**, **繁體中文**, **Português (Brasil)**, **Русский** or **Español** in the dashboard
+OpenReply defaults to English. Choose **English**, **繁體中文**, **Português (Brasil)**, **Русский**, **Español** or **فارسی** (Persian) in the dashboard
 sidebar, under **Settings → Interface language**, or on the sign-in screen.
 The choice is stored in a browser cookie for one year and applies to the
 dashboard, sign-in screens, workspace invitations, and shared campaign reports.
@@ -17,7 +17,7 @@ interface translation's scope.
 ## Adding or changing copy
 
 - `lib/i18n/zh-TW.json` maps English source copy to Traditional Chinese and
-  `lib/i18n/pt-BR.json` to Brazilian Portuguese, `lib/i18n/ru.json` to Russian, `lib/i18n/es.json` to Spanish. All catalogs must carry exactly
+  `lib/i18n/pt-BR.json` to Brazilian Portuguese, `lib/i18n/ru.json` to Russian, `lib/i18n/es.json` to Spanish, `lib/i18n/fa.json` to Persian. All catalogs must carry exactly
   the same keys; a missing key fails the typecheck. Use complete sentences with
   named placeholders when word order can vary.
 - Client components use `useI18n()`; server components use `await getI18n()`.
@@ -31,6 +31,13 @@ interface translation's scope.
   that translations retain their interpolation fields and contain plain text.
 
 ## Rendering and persistence
+
+Persian renders right to left: `localeDirection()` sets `dir="rtl"` on the
+localized routes and the document, and the Vazirmatn font is loaded only while
+Persian is active. Use logical Tailwind utilities (`ms-*`, `pe-*`, `start-*`,
+`text-start`, `border-e`) instead of left/right ones so layouts mirror
+correctly. Set `DEFAULT_LOCALE=fa` to start new visitors in Persian; a saved
+choice always wins.
 
 The locale cookie is validated on the server; missing or unsupported values
 fall back to English. A server action saves it and re-renders the current route

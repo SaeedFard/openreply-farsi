@@ -106,3 +106,11 @@ select:focus-visible {
   font-display: swap;
 }
 .zernio-sponsor { font-family: 'Zernio Geist', sans-serif; }
+
+/* Right-to-left languages (Persian). Base layer, so font utilities such as
+   font-mono still win. Vazirmatn is loaded by the i18n provider. */
+@layer base {
+  :lang(fa) {
+    font-family: "Vazirmatn", Tahoma, system-ui, sans-serif;
+  }
+}
